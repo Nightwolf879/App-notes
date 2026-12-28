@@ -47,6 +47,7 @@ function App(){
   return (
     <div className = "page">
       <div className = "top-bar">
+        <h1>Notes</h1>
         <AddButton onClick={() => setIsFormOpen(true)} />
       </div>
       <NoteWindow>
