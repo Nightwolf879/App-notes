@@ -1,13 +1,22 @@
 import { useState } from "react";
 
-function NoteForm({ onSave, onCancel }) {
-    const [title, setTitle] = useState("");
-    const [text, setText] = useState("");
+function NoteForm({ initialNote,onSave, onCancel }) {
+    const [title, setTitle] = useState(initialNote?.title ?? "");
+    const [text, setText] = useState(initialNote?.text ?? "");
 
     function handleSubmit(event) {
         event.preventDefault();
         if(!title.trim() && !text.trim()) return;
         onSave({ title, text });
+    }
+
+    function handlePaste(event) {
+        const pasted = event.clipboardData.getData("text").replace(/\r/g, "");
+        if(!pasted.includes("\n")) return;
+        event.preventDefault();
+        const [firstLine, ...rest] = pasted.split("\n");
+        setTitle(firstLine);
+        setText(rest.join("\n"));
     }
 
     return(
@@ -17,6 +26,7 @@ function NoteForm({ onSave, onCancel }) {
                 placeholder="Title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+                onPaste={handlePaste}
                 autoFocus
                 />
                 <textarea

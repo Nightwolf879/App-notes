@@ -80,3 +80,46 @@
   justify-content: flex-end;
   gap: 8px;
 }
+
+.note-card {
+  position: relative;
+}
+
+.note-menu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  text-align: right;
+}
+
+.note-menu > button {
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.menu-list {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: px solid #ccc;
+  border-radius: 8px;
+  width: max-content;
+}
+
+.menu-list button {
+  padding: 6px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.note-card h3 {
+  padding-right: 24px;
+}
